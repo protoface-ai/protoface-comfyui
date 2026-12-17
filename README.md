@@ -1,10 +1,16 @@
 # Protoface for ComfyUI
 
-Official Protoface API nodes for ComfyUI with automatic full-catalog coverage. Generate video with **MiniMax H3, LTX 2.5 Fast, Seedance 2.5, Kling, Veo, Runway and Luma**. Generate and edit images with **FLUX, Nano Banana, GPT Image and Qwen**, and create **music, speech and 3D assets**. Use the cheapest Seedance 2.5 API directly in ComfyUI.
+Official Protoface API nodes for ComfyUI, with searchable media models and native workflow connections. Generate video with **MiniMax H3, LTX 2.5 Fast, Seedance 2.5, Kling, Veo, Runway and Luma**. Generate and edit images with **FLUX, Nano Banana, GPT Image and Qwen**, and create **music, speech and 3D assets**. Use the cheapest Seedance 2.5 API directly in ComfyUI.
 
 One extension provides searchable model/task nodes with native media connections and controls: currently **44 models and 95 tasks**. Browse the catalog by model name or task, then connect it to your ComfyUI workflow.
 
 **Latest approved release: 0.1.2.** [Protoface on Comfy Registry](https://registry.comfy.org/nodes/protoface-nodes), package **protoface-nodes**, publisher **protoface**. Representative image, video, audio and reference workflows have been tested against the production API. Mock coverage includes every bundled task; it does not establish every model's production quality or latency.
+
+## About Protoface
+
+Protoface provides low-cost APIs for frontier LLMs, generative media, and realtime avatars. Power coding agents, generate video, images, audio, and 3D assets, or add a live avatar to your voice agent—all with one API key. Pay as you go, with no required subscription.
+
+For text generation and coding agents, start with [LLM Quickstart](https://docs.protoface.com/guides/llm-inference).
 
 ## Install
 
@@ -39,7 +45,7 @@ export PROTOFACE_API_KEY='your-api-key'
 
 Never put a key in workflow JSON. Anyone allowed to execute workflows on a shared ComfyUI server can use its configured operator key; use separate server instances or an authenticated deployment with appropriate access controls for separate accounts.
 
-## Work with media and controls
+## Work with Media and Controls
 
 Each visible model/task has its own native controls. There is one shared implementation underneath, rather than separately maintained code per model.
 
@@ -51,7 +57,7 @@ Each visible model/task has its own native controls. There is one shared impleme
 - **files** contains every original downloaded asset, including transparent PNGs and non-media artifacts. **Protoface Save File** writes originals to ComfyUI's output directory. A 3D file's actual format remains authoritative; a GLB-only downstream node may need a conversion if the provider returns another format.
 - **run id** is available for recovery and support. **Protoface Resume Run** retrieves an existing job without submitting another generation.
 
-## Paid generation, caching and interruption
+## Paid Generation, Caching, and Interruption
 
 Keep **generation_id** fixed to reuse or resume the same job. Increment it, or choose ComfyUI's increment-after-generation option, to request a fresh paid generation. This is separate from a model's random seed. Changed prompts, assets or model parameters constitute a new request.
 
@@ -61,7 +67,7 @@ Recorded runs resume without uploading their references again. For a new request
 
 Every model node contains a serialized, non-secret **request_scope** assigned by the frontend. Headless workflows must supply their own stable unique workflow/node scope and preserve it when resuming. Deleting the state directory, assigning a new scope, or changing the generation ID loses that deduplication intent and can lead to a new paid job.
 
-## Catalog updates
+## Catalog Updates
 
 The bundled catalog loads offline without an API key or startup network request. **Protoface → Refresh catalog** checks the live public schemas and caches a validated snapshot. Restart ComfyUI and reload the browser to load added/changed nodes. Ordinary new models using supported schema/media types need a catalog refresh rather than an extension-code update.
 
@@ -71,7 +77,7 @@ New schema constructs, media modalities, or provider-specific behavior can requi
 
 See [installation, updates and troubleshooting](docs/installation.md), [release and Registry setup](docs/releasing.md), [development checks](docs/development.md), [architecture](docs/architecture.md), and [example workflows](example_workflows/README.md).
 
-## Operator limits
+## Operator Limits
 
 `PROTOFACE_STATE_DIR` selects the private catalog/job/media cache (default `~/.cache/protoface-comfyui`). Preserve this directory for job recovery; do not share it between accounts or delete it to troubleshoot an unresolved paid submission.
 
